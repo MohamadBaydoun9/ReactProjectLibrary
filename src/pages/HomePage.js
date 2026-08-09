@@ -22,38 +22,6 @@ function HomePage({ books, authors, onSelectBook, onSelectAuthor, setActivePage 
         </div>
       </div>
 
-      <div className="container mb-5">
-        <div className="row text-center gy-4">
-          <div className="col-md-3">
-            <div className="p-3 bg-white border rounded-3 shadow-sm">
-              <i className="bi bi-book text-primary fs-1 mb-2 d-block"></i>
-              <h3 className="fw-bold mb-1">{books.length}+</h3>
-              <p className="text-muted mb-0">Books Available</p>
-            </div>
-          </div>
-          <div className="col-md-3">
-            <div className="p-3 bg-white border rounded-3 shadow-sm">
-              <i className="bi bi-people text-primary fs-1 mb-2 d-block"></i>
-              <h3 className="fw-bold mb-1">{authors.length}+</h3>
-              <p className="text-muted mb-0">Featured Authors</p>
-            </div>
-          </div>
-          <div className="col-md-3">
-            <div className="p-3 bg-white border rounded-3 shadow-sm">
-              <i className="bi bi-bookmark-check text-primary fs-1 mb-2 d-block"></i>
-              <h3 className="fw-bold mb-1">Easy</h3>
-              <p className="text-muted mb-0">Instant Reservation</p>
-            </div>
-          </div>
-          <div className="col-md-3">
-            <div className="p-3 bg-white border rounded-3 shadow-sm">
-              <i className="bi bi-shield-check text-primary fs-1 mb-2 d-block"></i>
-              <h3 className="fw-bold mb-1">Free</h3>
-              <p className="text-muted mb-0">Student Access</p>
-            </div>
-          </div>
-        </div>
-      </div>
 
       <div className="container mb-5">
         <div className="d-flex justify-content-between align-items-center mb-4">
