@@ -1,15 +1,13 @@
 {
   "files": {
-    "main.css": "/ReactProjectLibrary/static/css/main.a616663c.css",
-    "main.js": "/ReactProjectLibrary/static/js/main.a4a927d6.js",
+    "main.css": "/ReactProjectLibrary/static/css/main.551691e1.css",
+    "main.js": "/ReactProjectLibrary/static/js/main.54e3ef1e.js",
     "static/media/bootstrap-icons.woff?": "/ReactProjectLibrary/static/media/bootstrap-icons.1295669cd4e305c97f2c.woff",
     "static/media/bootstrap-icons.woff2?": "/ReactProjectLibrary/static/media/bootstrap-icons.92ea18a81d737146ff04.woff2",
-    "index.html": "/ReactProjectLibrary/index.html",
-    "main.a616663c.css.map": "/ReactProjectLibrary/static/css/main.a616663c.css.map",
-    "main.a4a927d6.js.map": "/ReactProjectLibrary/static/js/main.a4a927d6.js.map"
+    "index.html": "/ReactProjectLibrary/index.html"
   },
   "entrypoints": [
-    "static/css/main.a616663c.css",
-    "static/js/main.a4a927d6.js"
+    "static/css/main.551691e1.css",
+    "static/js/main.54e3ef1e.js"
   ]
 }
