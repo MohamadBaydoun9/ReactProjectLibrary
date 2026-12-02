@@ -1,0 +1,24 @@
+{
+  "name": "unilibrary-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UniLibrary REST API (Node.js + Express + MySQL)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node db/seed.js",
+    "smoke": "node db/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.0"
+  }
+}
