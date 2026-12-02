@@ -4,8 +4,9 @@ UniLibrary is a full-stack web application for a university library. Students ca
 
 > CSCI426 Advanced Web Programming · Fall 2026 · Mohamad Baydoun (72130222) · Instructor: Dr. Samira Klaylat
 
-- **Live website (GitHub Pages):** https://mohamadbaydoun9.github.io/ReactProjectLibrary/
-- **API (Railway/Render):** _add the back-end URL here after deploying_
+- **Live website (Hostinger):** https://library.brilliants9.com/
+- **Live API (Hostinger, Node.js):** https://library.brilliants9.com/api/health
+- **GitHub Pages copy:** https://mohamadbaydoun9.github.io/ReactProjectLibrary/
 
 ## The problem
 
@@ -34,12 +35,12 @@ Role-based access control is enforced **on the server** (`requireAuth` + `requir
 | Front-end | React 19, Bootstrap 5, Bootstrap Icons, Fetch API |
 | Back-end | Node.js, Express 5, JSON Web Tokens (jsonwebtoken), bcryptjs, cors, dotenv |
 | Database | MySQL 8+ (mysql2 driver, parameterised queries, transactions) |
-| Hosting | GitHub Pages (front-end), Railway or Render (back-end), Git & GitHub |
+| Hosting | Hostinger (front-end, Node.js API and MySQL), GitHub Pages, Git & GitHub |
 
 ## Architecture
 
 ```
-React (GitHub Pages)  ──HTTP/JSON + Bearer token──►  Express API (Railway/Render)  ──SQL──►  MySQL
+React (Hostinger / GitHub Pages)  ──HTTP/JSON + Bearer token──►  Express API (Hostinger Node.js)  ──SQL──►  MySQL (Hostinger)
 ```
 
 ## Database schema
@@ -166,6 +167,20 @@ npm run smoke               # 41 checks: auth, CRUD, role-based access
 ```
 
 ## Deployment
+
+### Live setup – Hostinger (front-end, API and database)
+1. hPanel: create the subdomain `library.brilliants9.com` and a MySQL database and user.
+2. Upload the `server/` folder to `~/library-api`, run `npm install --omit=dev` with Node 22 (`/opt/alt/alt-nodejs22`), and create `~/library-api/.env` with `DATABASE_URL=mysql://user:password@localhost:3306/database`, `JWT_SECRET` and `CLIENT_ORIGIN`.
+3. Run `node db/seed.js` once on the server to create the 5 tables and the sample data.
+4. Put this `.htaccess` in `public_html/library/api/` so the web server runs the Express app for every `/api/...` request:
+   ```
+   PassengerAppRoot /home/<user>/library-api
+   PassengerBaseURI /api
+   PassengerNodejs /opt/alt/alt-nodejs22/root/usr/bin/node
+   PassengerAppType node
+   PassengerStartupFile src/index.js
+   ```
+5. Build the front-end with `PUBLIC_URL=/` and `REACT_APP_API_URL=https://library.brilliants9.com` and upload the `build/` files to `public_html/library/`.
 
 ### Back-end and database – Railway (one place)
 1. On [railway.app](https://railway.app) create a project → **Deploy from GitHub repo** → choose this repository and set **Root Directory** to `server`.
