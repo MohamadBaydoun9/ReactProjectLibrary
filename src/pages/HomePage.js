@@ -1,6 +1,6 @@
 import React from "react";
 
-function HomePage({ books, authors, onSelectBook, onSelectAuthor, setActivePage }) {
+function HomePage({ books, authors, loading, onSelectBook, onSelectAuthor, setActivePage }) {
   const featuredBooks = books.slice(0, 3);
 
   return (
@@ -37,6 +37,12 @@ function HomePage({ books, authors, onSelectBook, onSelectAuthor, setActivePage 
           </button>
         </div>
 
+        {loading && (
+          <div className="text-center py-5 text-muted">
+            <div className="spinner-border text-primary mb-2" role="status"></div>
+            <div className="small">Loading books...</div>
+          </div>
+        )}
         <div className="row g-4">
           {featuredBooks.map((book) => (
             <div key={book.id} className="col-md-4">
@@ -64,7 +70,7 @@ function HomePage({ books, authors, onSelectBook, onSelectAuthor, setActivePage 
                     </button>
                   </p>
                   <p className="card-text text-secondary small flex-grow-1">
-                    {book.description.substring(0, 90)}...
+                    {(book.description || "").substring(0, 90)}...
                   </p>
                   <button 
                     className="btn btn-primary btn-sm w-100 mt-2"

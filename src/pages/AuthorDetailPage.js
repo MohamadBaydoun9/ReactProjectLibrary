@@ -55,7 +55,7 @@ function AuthorDetailPage({ author, authorBooks, onSelectBook, onBack }) {
                 <div className="card-body d-flex flex-column">
                   <h5 className="card-title fw-bold text-truncate">{book.title}</h5>
                   <p className="card-text text-muted small flex-grow-1">
-                    {book.description.substring(0, 80)}...
+                    {(book.description || "").substring(0, 80)}...
                   </p>
                   <button 
                     className="btn btn-outline-primary btn-sm w-100 mt-2"

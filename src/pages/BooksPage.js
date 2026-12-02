@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-function BooksPage({ books, onSelectBook, onSelectAuthor }) {
+function BooksPage({ books, loading, onSelectBook, onSelectAuthor }) {
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredBooks = books.filter((book) => {
@@ -32,7 +32,12 @@ function BooksPage({ books, onSelectBook, onSelectAuthor }) {
         </div>
       </div>
 
-      {filteredBooks.length === 0 ? (
+      {loading ? (
+        <div className="text-center py-5 text-muted">
+          <div className="spinner-border text-primary mb-2" role="status"></div>
+          <div className="small">Loading books...</div>
+        </div>
+      ) : filteredBooks.length === 0 ? (
         <div className="text-center py-5 bg-light rounded-3 border">
           <i className="bi bi-journal-x fs-1 text-muted d-block mb-2"></i>
           <h5>No books found</h5>
@@ -57,7 +62,7 @@ function BooksPage({ books, onSelectBook, onSelectAuthor }) {
                 />
                 <div className="card-body d-flex flex-column">
                   <div className="d-flex justify-content-end mb-2">
-                    <span className="badge bg-success-subtle text-success border border-success-subtle">
+                    <span className={`badge border ${book.availableCopies > 0 ? "bg-success-subtle text-success border-success-subtle" : "bg-danger-subtle text-danger border-danger-subtle"}`}>
                       {book.availableCopies} available
                     </span>
                   </div>
